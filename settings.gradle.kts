@@ -26,3 +26,4 @@ rootProject.name = "ExpenseTracker"
 include(":app")
 include(":feature:dashboard")
 include(":core:common")
+include(":feature:transactions")

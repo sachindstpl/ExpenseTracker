@@ -39,5 +39,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
 
     implementation(project(":core:common"))
+    implementation(project(":core:ui"))
 
 }

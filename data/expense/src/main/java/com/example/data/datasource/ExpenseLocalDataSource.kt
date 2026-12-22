@@ -1,16 +1,17 @@
 package com.example.data.datasource
 
-import com.example.expense.model.Expense
+import com.example.database.ExpenseDao
+import com.example.database.ExpenseEntity
+import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
-class ExpenseLocalDataSource {
-    private val expenses = mutableListOf<Expense>()
-
-    fun getExpenses(): List<Expense> {
-        return expenses.toList()
+class ExpenseLocalDataSource @Inject constructor(
+    private val expenseDao: ExpenseDao
+) {
+    fun getExpenses(): Flow<List<ExpenseEntity>> {
+        return expenseDao.getExpenses()
     }
-
-    fun saveExpense(expense: Expense) {
-        expenses.add(expense)
+    suspend fun saveExpense(expense: ExpenseEntity) {
+        expenseDao.insertExpense(expense)
     }
-
 }
